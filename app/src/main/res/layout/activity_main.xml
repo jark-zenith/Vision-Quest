@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#080812">
+    <VideoView android:id="@+id/introVideo" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone"/>
+    <LinearLayout android:id="@+id/homePanel" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:padding="32dp" android:visibility="gone">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="VISION QUEST" android:textColor="#F5F3FF" android:textSize="30sp" android:letterSpacing="0.18" android:textStyle="bold"/>
+        <TextView android:id="@+id/statusText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Your journey begins here." android:textColor="#B8B5D1" android:textSize="15sp"/>
+    </LinearLayout>
+</FrameLayout>
