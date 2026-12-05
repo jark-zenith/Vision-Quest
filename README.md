@@ -1,16 +1,29 @@
 # Vision Quest
 
-Vision Quest is a native Android launcher experiment and the first time-traveller in the Time Travelling project.
+Vision Quest is the adaptive AI launcher and experimental client paired with the [Time Travel Lab](https://github.com/jark-zenith/time-travel-lab).
 
-## Opening sequence
-On launch, the app plays local video assets in this order:
+## Two experiences, one identity
+
+- **Desktop / laptop:** a responsive web companion workspace with Vision, the app library, Time Travel Lab, experiments, memory, mission control and settings.
+- **Android phone:** a native Android HOME launcher. It discovers launchable apps installed on the device through Android's package manager and opens them directly. It also provides native settings access and Vision Quest modules.
+
+## Opening identity sequence
+
+On a fresh launch, Vision Quest plays the supplied videos in this exact order:
+
 1. `app/src/main/assets/videos/01-intro.mp4`
 2. `app/src/main/assets/videos/02-who-am-i.mp4`
 
-After the sequence, Vision Quest opens its home screen. The second source file currently needs to be re-uploaded: the Drive download returned an empty 0-byte MP4. Add the valid file at the path above and the player will include it automatically.
+The native Android app plays these bundled assets before revealing the launcher. The web companion streams the same committed assets from the public repository. Web browsers may initially mute autoplay; the intro surface provides an enable-sound control and a skip control.
 
-## Build
-Open this project in Android Studio (or a compatible Gradle environment) and run the `app` configuration. JDK 17 and Android SDK 35 are configured.
+## Current implementation boundaries
 
-## Android launcher role
-The main activity is registered for both normal app launch and the Android HOME intent. Select Vision Quest as the Home app in Android settings to use it as the device launcher.
+- The web interface is a responsive companion UI, not an Android package launcher. A browser cannot enumerate or launch arbitrary installed Android applications.
+- The native Android app is the actual phone launcher and queries Android's launcher activities to populate the installed-app grid.
+- Vision AI replies, Time Lab synchronisation, cross-device memory and experiment persistence are not yet connected to production services. Demo interactions are labelled as such.
+- Android app visibility and launch behavior are governed by Android OS version and user/device policy. Vision Quest only launches apps that Android exposes as launchable.
+- Selecting Vision Quest as the device's Home app is done in Android system Home-app settings.
+
+## Development
+
+The Android project uses Kotlin and Gradle. GitHub Actions builds a debug APK and verifies that both opening video assets are present.
