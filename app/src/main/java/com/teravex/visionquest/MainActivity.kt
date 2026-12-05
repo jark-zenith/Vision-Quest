@@ -182,7 +182,12 @@ class MainActivity : Activity() {
         try {
             assets.open(path).use { if (it.read() == -1) throw IllegalStateException("Empty video") }
             video.setVideoURI(Uri.parse("file:///android_asset/" + path))
-            video.setOnPreparedListener { player -> player.isLooping = false; player.start() }
+            video.setOnPreparedListener { player ->
+                player.isLooping = false
+                player.setVolume(1f, 1f)
+                fitVideoToScreen(video, player.videoWidth, player.videoHeight)
+                player.start()
+            }
         } catch (_: Exception) {
             root.removeView(video); playNextClip()
         }
@@ -197,6 +202,23 @@ class MainActivity : Activity() {
         overlay.addView(brand, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.START).apply { setMargins(dp(20), dp(22), 0, 0) })
         root.addView(overlay, FrameLayout.LayoutParams(-1, -1))
         video.tag = overlay
+    }
+
+    private fun fitVideoToScreen(target: VideoView, videoWidth: Int, videoHeight: Int) {
+        if (videoWidth <= 0 || videoHeight <= 0) return
+        root.post {
+            val availableWidth = root.width.takeIf { it > 0 } ?: resources.displayMetrics.widthPixels
+            val availableHeight = root.height.takeIf { it > 0 } ?: resources.displayMetrics.heightPixels
+            val scale = minOf(
+                availableWidth.toFloat() / videoWidth.toFloat(),
+                availableHeight.toFloat() / videoHeight.toFloat()
+            )
+            val fittedWidth = (videoWidth * scale).toInt().coerceAtLeast(1)
+            val fittedHeight = (videoHeight * scale).toInt().coerceAtLeast(1)
+            target.layoutParams = FrameLayout.LayoutParams(
+                fittedWidth, fittedHeight, Gravity.CENTER
+            )
+        }
     }
 
     private fun showHome() {
