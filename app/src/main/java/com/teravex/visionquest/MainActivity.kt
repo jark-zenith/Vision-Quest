@@ -116,8 +116,9 @@ class MainActivity : Activity() {
             modules.addView(b, lp)
         }
         homeContent.addView(modules)
-        statusText = label(homeContent, "VISION CORE  ·  INTERFACE READY     /     TIME LAB  ·  NOT CONNECTED", 10, muted, false)
+        statusText = label(homeContent, "VISION CORE  ·  INTERFACE READY", 10, muted, false)
         statusText.setPadding(0, dp(20), 0, 0)
+        statusText.text = "VISION CORE  ·  READY     /     " + appGrid.childCount + " PHONE APPS FOUND"
     }
 
     private fun refreshInstalledApps() {
@@ -157,7 +158,7 @@ class MainActivity : Activity() {
             }
             appGrid.addView(tile, lp)
         }
-        statusText.text = "VISION CORE  ·  READY     /     " + apps.size + " PHONE APPS FOUND"
+        if (::statusText.isInitialized) statusText.text = "VISION CORE  ·  READY     /     " + apps.size + " PHONE APPS FOUND"
     }
 
     private fun showAppLibrary() {
@@ -176,8 +177,8 @@ class MainActivity : Activity() {
         video = VideoView(this)
         root.addView(video, FrameLayout.LayoutParams(-1, -1))
         video.setBackgroundColor(Color.BLACK)
-        video.setOnCompletionListener { root.removeView(video); playNextClip() }
-        video.setOnErrorListener { _, _, _ -> root.removeView(video); playNextClip(); true }
+        video.setOnCompletionListener { (video.tag as? View)?.let { root.removeView(it) }; root.removeView(video); playNextClip() }
+        video.setOnErrorListener { _, _, _ -> (video.tag as? View)?.let { root.removeView(it) }; root.removeView(video); playNextClip(); true }
         try {
             assets.open(path).use { if (it.read() == -1) throw IllegalStateException("Empty video") }
             video.setVideoURI(Uri.parse("file:///android_asset/" + path))
