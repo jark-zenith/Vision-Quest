@@ -3,6 +3,7 @@ package com.teravex.visionquest
 import android.app.Activity
 import android.content.Intent
 import android.content.pm.ResolveInfo
+import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -39,6 +40,13 @@ class MainActivity : Activity() {
         root = findViewById(R.id.launcherRoot)
         buildLauncher()
         playNextClip()
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (::appGrid.isInitialized) {
+            appGrid.columnCount = if (newConfig.screenWidthDp >= 600) 5 else 3
+        }
     }
 
     private fun buildLauncher() {
