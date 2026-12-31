@@ -41,6 +41,11 @@ class MainActivity : Activity() {
         playNextClip()
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (::appGrid.isInitialized) refreshInstalledApps()
+    }
+
     private fun buildLauncher() {
         val scroll = ScrollView(this).apply { isFillViewport = true }
         homeContent = LinearLayout(this).apply {
